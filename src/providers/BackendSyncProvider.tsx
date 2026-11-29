@@ -11,6 +11,11 @@ import {
   getPreferences,
 } from "@/services/preferences/preferences.service";
 import { getProfile } from "@/services/profile/profile.service";
+import { getMySubscription } from "@/services/subscriptions/subscription.service";
+import {
+  FREE_SUBSCRIPTION_STATUS,
+  type SubscriptionStatus,
+} from "@/services/subscriptions/subscription.types";
 import { listWorkspaces } from "@/services/workspaces/workspace.service";
 import type { CurrentWorkspace } from "@/services/workspaces/workspace.types";
 import type { BackendUser } from "@/types/api";
@@ -39,6 +44,10 @@ type BackendSyncContextValue = {
   refreshWorkspaces: () => Promise<void>;
   /** Re-reads the authenticated user (name, photo) from the backend. */
   refreshBackendUser: () => Promise<void>;
+  /** Keli Plus status from the backend (source of truth). */
+  subscription: SubscriptionStatus;
+  isPremium: boolean;
+  refreshSubscription: () => Promise<void>;
   /** True while the first-launch onboarding must be shown. */
   showOnboarding: boolean;
   completeOnboarding: () => Promise<void>;
@@ -57,6 +66,7 @@ function toCurrentWorkspace(
     type: workspace.type,
     currency: workspace.currency ?? DEFAULT_CURRENCY,
     role: workspace.role,
+    isReadOnly: workspace.isReadOnly ?? false,
   };
 }
 
@@ -95,6 +105,9 @@ export function BackendSyncProvider({
   const [backendUser, setBackendUser] = useState<BackendUser | null>(null);
   const [workspaces, setWorkspaces] = useState<CurrentWorkspace[]>([]);
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [subscription, setSubscription] = useState<SubscriptionStatus>(
+    FREE_SUBSCRIPTION_STATUS,
+  );
   const [retryCount, setRetryCount] = useState(0);
   const currentWorkspaceId = useWorkspaceStore(
     (state) => state.currentWorkspaceId,
@@ -131,6 +144,16 @@ export function BackendSyncProvider({
     const nextWorkspaces = await listWorkspaces(() => getTokenRef.current());
     applyWorkspaces(nextWorkspaces.map(toCurrentWorkspace));
   }, [applyWorkspaces]);
+
+  const refreshSubscription = useCallback(async () => {
+    try {
+      setSubscription(await getMySubscription(() => getTokenRef.current()));
+    } catch (refreshError) {
+      if (__DEV__) {
+        console.warn("[BackendSync] refresh subscription failed:", refreshError);
+      }
+    }
+  }, []);
 
   const refreshBackendUser = useCallback(async () => {
     try {
@@ -185,6 +208,7 @@ export function BackendSyncProvider({
       setBackendUser(null);
       setWorkspaces([]);
       setShowOnboarding(false);
+      setSubscription(FREE_SUBSCRIPTION_STATUS);
       resetWorkspaceStore();
       syncInFlightRef.current = false;
       return;
@@ -208,9 +232,14 @@ export function BackendSyncProvider({
 
         const user = await syncUser(() => getTokenRef.current(), { language, region, timezone });
 
-        const [preferences, nextWorkspaces] = await Promise.all([
+        const [preferences, nextWorkspaces, nextSubscription] = await Promise.all([
           getPreferences(() => getTokenRef.current()),
           listWorkspaces(() => getTokenRef.current()),
+          // Premium status must never block the app: on failure it degrades
+          // to the free plan (the backend still enforces every rule).
+          getMySubscription(() => getTokenRef.current()).catch(
+            () => FREE_SUBSCRIPTION_STATUS,
+          ),
         ]);
 
         if ((SUPPORTED_LANGUAGES as readonly string[]).includes(preferences.language)) {
@@ -220,6 +249,7 @@ export function BackendSyncProvider({
         if (!cancelled) {
           setBackendUser(user);
           setShowOnboarding(preferences.showOnboarding);
+          setSubscription(nextSubscription);
           applyWorkspaces(nextWorkspaces.map(toCurrentWorkspace));
           setStatus("synced");
         }
@@ -272,6 +302,9 @@ export function BackendSyncProvider({
       currentWorkspace,
       refreshWorkspaces,
       refreshBackendUser,
+      subscription,
+      isPremium: subscription.isPremium,
+      refreshSubscription,
       showOnboarding,
       completeOnboarding,
       retry,
@@ -286,6 +319,8 @@ export function BackendSyncProvider({
       currentWorkspace,
       refreshWorkspaces,
       refreshBackendUser,
+      subscription,
+      refreshSubscription,
       showOnboarding,
       completeOnboarding,
       retry,

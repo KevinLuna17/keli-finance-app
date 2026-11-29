@@ -208,9 +208,16 @@
     "dismissCurrencyError": "Dismiss error",
     "errors": {
       "currencyLocked": "Currency can't be changed because this workspace already has transactions.",
-      "currencyGeneric": "We couldn't update the currency. Please try again."
+      "currencyGeneric": "We couldn't update the currency. Please try again.",
+      "readOnly": "This shared workspace is read-only until its owner renews Keli Plus."
     },
-    "detailsTitle": "Workspace Details"
+    "detailsTitle": "Workspace Details",
+    "readOnly": {
+      "title": "Read-only workspace",
+      "ownerBody": "Your Keli Plus plan is not active, so this shared workspace is read-only. Nothing was deleted: renew to edit again.",
+      "memberBody": "The owner's Keli Plus plan is not active. You can still see everything, but changes are paused until they renew.",
+      "renew": "See Keli Plus"
+    }
   },
   "invitations": {
     "pendingTitle": "Pending Invitations",
@@ -343,5 +350,26 @@
     "nameTooLong": "Name must be at most 100 characters",
     "emailInvalid": "Enter a valid email address",
     "currencyRequired": "Select a currency"
+  },
+  "premium": {
+    "title": "Keli Plus",
+    "badge": "PLUS",
+    "subtitle": "Manage money together and get guidance to organize it better.",
+    "benefits": {
+      "sharedTitle": "Shared workspaces",
+      "sharedBody": "For couples, families, roommates or shared households.",
+      "inviteTitle": "Invite by email",
+      "inviteBody": "Invited members never need to pay.",
+      "strategiesTitle": "Financial strategies",
+      "strategiesBody": "Rules like 50/30/20 to compare your spending. General educational guidance, not personalized financial advice."
+    },
+    "alwaysFree": "Your personal workspace, unlimited transactions, categories and statistics are always free.",
+    "active": "Keli Plus is active",
+    "comingSoon": "Coming soon",
+    "comingSoonHint": "Subscriptions will be available very soon.",
+    "legal": "See our <terms>Terms</terms> and <privacy>Privacy Policy</privacy>.",
+    "errors": {
+      "required": "This feature requires Keli Plus."
+    }
   }
 }

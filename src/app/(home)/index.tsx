@@ -1,4 +1,5 @@
 import BalanceCard from "@/components/home/balance-card";
+import { ReadOnlyWorkspaceBanner } from "@/components/premium/read-only-workspace-banner";
 import RecentActivitySection from "@/components/home/recent-activity-section";
 import { TransactionsErrorState } from "@/components/transactions/transactions-error-state";
 import ScreenLayout from "@/components/ui/ScreenLayout";
@@ -77,6 +78,8 @@ export default function HomeScreen() {
           </Text>
         </View>
 
+        <ReadOnlyWorkspaceBanner className="mt-6" />
+
         <View className="mt-6">
           {isLoading ? (
             <View className="items-center justify-center rounded-3xl bg-brand py-16">
@@ -99,8 +102,11 @@ export default function HomeScreen() {
             transactions={dashboard.recentTransactions}
             categoryLookup={categoryLookup}
             onViewAllPress={() => router.push("/(home)/transactions" as Href)}
-            onTransactionPress={(transaction) =>
-              router.push(`/transaction/${transaction.id}/edit` as Href)
+            onTransactionPress={
+              currentWorkspace?.isReadOnly
+                ? undefined
+                : (transaction) =>
+                    router.push(`/transaction/${transaction.id}/edit` as Href)
             }
           />
         ) : null}

@@ -10,6 +10,8 @@ export type CurrentWorkspace = {
   type: WorkspaceType;
   currency: string;
   role: WorkspaceMemberRole;
+  /** Shared workspace whose owner has no active Keli Plus: view only. */
+  isReadOnly: boolean;
 };
 
 export type Workspace = {
@@ -19,6 +21,7 @@ export type Workspace = {
   currency: string;
   ownerId: string;
   role: WorkspaceMemberRole;
+  isReadOnly: boolean;
   createdAt: string;
   updatedAt: string | null;
 };

@@ -88,7 +88,8 @@ export default function ProfileScreen() {
   const { t } = useTranslation();
   const isFirstFocus = useRef(true);
   const { profile, isLoading, error, refresh } = useProfile();
-  const { refreshWorkspaces, currentWorkspace } = useBackendSync();
+  const { refreshWorkspaces, refreshSubscription, currentWorkspace } =
+    useBackendSync();
   const invitationsState = useInvitations();
   const refreshInvitations = invitationsState.refresh;
   const { language } = usePreferencesStore();
@@ -102,8 +103,9 @@ export default function ProfileScreen() {
 
       refresh();
       void refreshWorkspaces();
+      void refreshSubscription();
       void refreshInvitations();
-    }, [refresh, refreshWorkspaces, refreshInvitations]),
+    }, [refresh, refreshWorkspaces, refreshSubscription, refreshInvitations]),
   );
 
   if (isLoading && !profile) {
@@ -202,6 +204,8 @@ export default function ProfileScreen() {
             {currentWorkspace ? (
               <ProfileGlassPressable
                 contentClassName="flex-row items-center px-4 py-4"
+                // Read-only shared workspaces cannot change settings.
+                disabled={currentWorkspace.isReadOnly}
                 onPress={() =>
                   router.push(
                     `/profile/workspaces/${currentWorkspace.id}/currency` as Href,
@@ -223,7 +227,7 @@ export default function ProfileScreen() {
                 </Text>
 
                 <FontAwesome6
-                  name="chevron-right"
+                  name={currentWorkspace.isReadOnly ? "lock" : "chevron-right"}
                   size={12}
                   color="#64748B"
                 />

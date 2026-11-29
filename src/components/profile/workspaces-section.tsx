@@ -26,6 +26,7 @@ export function WorkspacesSection({
     status,
     error,
     refreshWorkspaces,
+    isPremium,
   } = useBackendSync();
 
   const isLoading = isBootstrapping || (status === "syncing" && workspaces.length === 0);
@@ -97,9 +98,11 @@ export function WorkspacesSection({
       {!isLoading && !loadError ? (
         <ProfileGlassPressable
           className="mt-4"
-          contentClassName="h-14 flex-row items-center justify-center"
+          contentClassName="h-14 flex-row items-center justify-center gap-2"
           onPress={() =>
-            router.push("/profile/workspaces/create" as Href)
+            router.push(
+              (isPremium ? "/profile/workspaces/create" : "/paywall") as Href,
+            )
           }
           accessibilityRole="button"
           accessibilityLabel={t("workspaces.createWorkspaceLabel")}
@@ -107,6 +110,13 @@ export function WorkspacesSection({
           <Text className="text-base font-semibold text-brand dark:text-primary">
             + {t("workspaces.createWorkspace")}
           </Text>
+          {!isPremium ? (
+            <View className="rounded-full bg-accent/20 px-2 py-0.5">
+              <Text className="text-xs font-bold text-foreground">
+                {t("premium.badge")}
+              </Text>
+            </View>
+          ) : null}
         </ProfileGlassPressable>
       ) : null}
     </View>

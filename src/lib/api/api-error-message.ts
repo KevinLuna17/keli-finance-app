@@ -6,6 +6,8 @@ const API_ERROR_KEYS: Record<string, string> = {
   NO_TOKEN: "errors.sessionExpired",
   UNAUTHORIZED: "errors.sessionExpired",
   WORKSPACE_CURRENCY_LOCKED: "workspaces.errors.currencyLocked",
+  PREMIUM_REQUIRED: "premium.errors.required",
+  WORKSPACE_READ_ONLY: "workspaces.errors.readOnly",
 };
 
 /**

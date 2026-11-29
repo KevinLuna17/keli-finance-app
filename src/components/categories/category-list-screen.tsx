@@ -1,3 +1,4 @@
+import { ReadOnlyWorkspaceBanner } from "@/components/premium/read-only-workspace-banner";
 import { TransactionTypeSegment } from "@/components/transactions/transaction-type-segment";
 import ScreenLayout from "@/components/ui/ScreenLayout";
 import { useCategories } from "@/hooks/use-categories";
@@ -22,6 +23,7 @@ export function CategoryListScreen() {
   const isFirstFocus = useRef(true);
   const [type, setType] = useState<CategoryType>("expense");
   const { currentWorkspace } = useBackendSync();
+  const isReadOnly = currentWorkspace?.isReadOnly ?? false;
   const { categories, isLoading, error, refresh } = useCategories({
     workspaceId: currentWorkspace?.id,
   });
@@ -47,6 +49,7 @@ export function CategoryListScreen() {
       <Stack.Screen options={{ title: t("categories.title") }} />
       <ScreenLayout background="modal" edges={["bottom"]} className="flex-1">
         <View className="px-6 pt-4">
+          <ReadOnlyWorkspaceBanner className="mb-4" />
           <TransactionTypeSegment value={type} onChange={setType} />
         </View>
 
@@ -88,6 +91,7 @@ export function CategoryListScreen() {
                 <Pressable
                   key={category.id}
                   className="flex-row items-center rounded-2xl border border-border bg-card px-4 py-3 active:opacity-80"
+                  disabled={isReadOnly}
                   onPress={() =>
                     router.push(`/profile/categories/${category.id}/edit` as Href)
                   }
@@ -108,28 +112,32 @@ export function CategoryListScreen() {
                   <Text className="ml-3 flex-1 text-base font-semibold text-card-foreground">
                     {category.name}
                   </Text>
-                  <FontAwesome6 name="chevron-right" size={12} color="#64748B" />
+                  {!isReadOnly ? (
+                    <FontAwesome6 name="chevron-right" size={12} color="#64748B" />
+                  ) : null}
                 </Pressable>
               );
             })}
           </ScrollView>
         )}
 
-        <View className="bg-card px-6 pb-6 pt-4">
-          <Pressable
-            className="flex-row items-center justify-center gap-2 rounded-2xl bg-brand py-4"
-            onPress={() =>
-              router.push(`/profile/categories/new?type=${type}` as Href)
-            }
-            accessibilityRole="button"
-            accessibilityLabel={t("categories.add")}
-          >
-            <FontAwesome6 name="plus" size={14} color="#FFFFFF" />
-            <Text className="text-base font-semibold text-brand-foreground">
-              {t("categories.add")}
-            </Text>
-          </Pressable>
-        </View>
+        {!isReadOnly ? (
+          <View className="bg-card px-6 pb-6 pt-4">
+            <Pressable
+              className="flex-row items-center justify-center gap-2 rounded-2xl bg-brand py-4"
+              onPress={() =>
+                router.push(`/profile/categories/new?type=${type}` as Href)
+              }
+              accessibilityRole="button"
+              accessibilityLabel={t("categories.add")}
+            >
+              <FontAwesome6 name="plus" size={14} color="#FFFFFF" />
+              <Text className="text-base font-semibold text-brand-foreground">
+                {t("categories.add")}
+              </Text>
+            </Pressable>
+          </View>
+        ) : null}
       </ScreenLayout>
     </>
   );

@@ -208,9 +208,16 @@
     "dismissCurrencyError": "Cerrar error",
     "errors": {
       "currencyLocked": "No puedes cambiar la moneda porque este espacio ya tiene transacciones.",
-      "currencyGeneric": "No pudimos actualizar la moneda. Inténtalo de nuevo."
+      "currencyGeneric": "No pudimos actualizar la moneda. Inténtalo de nuevo.",
+      "readOnly": "Este espacio compartido está en solo lectura hasta que su dueño renueve Keli Plus."
     },
-    "detailsTitle": "Detalles del espacio"
+    "detailsTitle": "Detalles del espacio",
+    "readOnly": {
+      "title": "Espacio en solo lectura",
+      "ownerBody": "Tu plan Keli Plus no está activo, así que este espacio compartido quedó en solo lectura. No se borró nada: renueva para volver a editar.",
+      "memberBody": "El plan Keli Plus del dueño no está activo. Puedes ver todo, pero los cambios están en pausa hasta que lo renueve.",
+      "renew": "Ver Keli Plus"
+    }
   },
   "invitations": {
     "pendingTitle": "Invitaciones pendientes",
@@ -343,5 +350,26 @@
     "nameTooLong": "El nombre debe tener como máximo 100 caracteres",
     "emailInvalid": "Ingresa un correo electrónico válido",
     "currencyRequired": "Selecciona una moneda"
+  },
+  "premium": {
+    "title": "Keli Plus",
+    "badge": "PLUS",
+    "subtitle": "Administra el dinero en equipo y recibe guía para organizarlo mejor.",
+    "benefits": {
+      "sharedTitle": "Espacios compartidos",
+      "sharedBody": "Para parejas, familias, roommates o gastos del hogar.",
+      "inviteTitle": "Invita por correo",
+      "inviteBody": "Los invitados nunca necesitan pagar.",
+      "strategiesTitle": "Estrategias financieras",
+      "strategiesBody": "Reglas como 50/30/20 para comparar tus gastos. Son guías educativas generales, no asesoría financiera personalizada."
+    },
+    "alwaysFree": "Tu espacio personal, transacciones ilimitadas, categorías y estadísticas siempre son gratis.",
+    "active": "Keli Plus está activo",
+    "comingSoon": "Próximamente",
+    "comingSoonHint": "Las suscripciones estarán disponibles muy pronto.",
+    "legal": "Consulta nuestros <terms>Términos</terms> y la <privacy>Política de privacidad</privacy>.",
+    "errors": {
+      "required": "Esta función requiere Keli Plus."
+    }
   }
 }

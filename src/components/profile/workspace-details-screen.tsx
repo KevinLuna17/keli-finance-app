@@ -1,6 +1,7 @@
 import { AuthFieldError } from "@/components/auth/AuthFieldError";
 import { WorkspaceFormFields } from "@/components/profile/workspace-form-fields";
 import { WorkspaceMemberRow } from "@/components/profile/workspace-member-row";
+import { ReadOnlyWorkspaceBanner } from "@/components/premium/read-only-workspace-banner";
 import { TransactionsErrorState } from "@/components/transactions/transactions-error-state";
 import ScreenLayout from "@/components/ui/ScreenLayout";
 import { useWorkspaceMembers } from "@/hooks/use-workspace-members";
@@ -29,9 +30,11 @@ export function WorkspaceDetailsScreen() {
     status,
     error,
     refreshWorkspaces,
+    isPremium,
   } = useBackendSync();
 
   const workspace = workspaces.find((item) => item.id === id) ?? null;
+  const isReadOnly = workspace?.isReadOnly ?? false;
   const isLoadingWorkspace =
     isBootstrapping || (status === "syncing" && workspaces.length === 0);
 
@@ -173,6 +176,8 @@ export function WorkspaceDetailsScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
+        {isReadOnly ? <ReadOnlyWorkspaceBanner className="mb-4" /> : null}
+
         {submitError ? (
           <View className="mb-4">
             <AuthFieldError message={submitError} />
@@ -182,7 +187,7 @@ export function WorkspaceDetailsScreen() {
         <WorkspaceFormFields
           control={form.control}
           errors={form.formState.errors}
-          disabled={isSubmitting || isDeleting}
+          disabled={isSubmitting || isDeleting || isReadOnly}
         />
 
         <View className="mt-8">
@@ -260,7 +265,11 @@ export function WorkspaceDetailsScreen() {
           accessibilityRole="button"
           disabled={isSubmitting || isDeleting}
           onPress={() =>
-            router.push(`/profile/workspaces/${workspace.id}/invite` as Href)
+            router.push(
+              (isPremium
+                ? `/profile/workspaces/${workspace.id}/invite`
+                : "/paywall") as Href,
+            )
           }
           className="items-center rounded-2xl border border-border py-4 active:opacity-90"
         >
@@ -271,11 +280,11 @@ export function WorkspaceDetailsScreen() {
 
         <Pressable
           accessibilityRole="button"
-          accessibilityState={{ disabled: isSubmitDisabled }}
-          disabled={isSubmitDisabled}
+          accessibilityState={{ disabled: isSubmitDisabled || isReadOnly }}
+          disabled={isSubmitDisabled || isReadOnly}
           onPress={() => onSubmit()}
           className={`items-center rounded-2xl py-4 ${
-            isSubmitDisabled ? "bg-muted" : "bg-brand"
+            isSubmitDisabled || isReadOnly ? "bg-muted" : "bg-brand"
           }`}
         >
           {isSubmitting ? (
@@ -283,7 +292,7 @@ export function WorkspaceDetailsScreen() {
           ) : (
             <Text
               className={`text-base font-semibold ${
-                isSubmitDisabled
+                isSubmitDisabled || isReadOnly
                   ? "text-muted-foreground"
                   : "text-brand-foreground"
               }`}
