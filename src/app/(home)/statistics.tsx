@@ -5,6 +5,7 @@ import {
   StatisticsSegmentControl,
 } from "@/components/statistics/statistics-segment";
 import { StatisticsSummaryCards } from "@/components/statistics/statistics-summary-cards";
+import { StrategyCard } from "@/components/strategies/strategy-card";
 import { TransactionsErrorState } from "@/components/transactions/transactions-error-state";
 import ScreenLayout from "@/components/ui/ScreenLayout";
 import { useStatisticsAnalytics } from "@/hooks/use-statistics-analytics";
@@ -81,6 +82,10 @@ export default function StatisticsScreen() {
 
         <View className="mt-6">
           <StatisticsSummaryCards summary={data.summary} isLoading={isLoading} />
+        </View>
+
+        <View className="mt-6">
+          <StrategyCard />
         </View>
 
         <View className="mt-6">

@@ -371,5 +371,87 @@
     "errors": {
       "required": "This feature requires Keli Plus."
     }
+  },
+  "strategies": {
+    "title": "Financial strategy",
+    "cardTitle": "Your strategy",
+    "emptyTitle": "Organize your money with a simple rule",
+    "emptyBody": "Compare your real spending with rules like 50/30/20.",
+    "choose": "Choose a strategy",
+    "configure": "Configure",
+    "assign": "Assign categories",
+    "pausedTitle": "Strategy paused",
+    "pausedBody": "Your {{name}} strategy will be back when Keli Plus is active. Nothing was lost.",
+    "pausedMemberBody": "The {{name}} strategy will be back when the owner's Keli Plus is active.",
+    "disclaimer": "Strategies are general educational rules, not personalized financial advice.",
+    "progressOf": "{{actual}} of {{target}}",
+    "targetOnly": "Target {{target}}",
+    "noIncome": "Add this month's income to see your progress.",
+    "unassigned_one": "{{count}} category not assigned",
+    "unassigned_other": "{{count}} categories not assigned",
+    "unassignedAmount": "{{amount}} unassigned",
+    "status": {
+      "on_track": "On track",
+      "over": "Above target",
+      "under": "Below target"
+    },
+    "apply": "Apply strategy",
+    "change": "Change to this strategy",
+    "current": "Current",
+    "remove": "Remove strategy",
+    "removeConfirmTitle": "Remove strategy?",
+    "removeConfirmMessage": "The strategy and its category assignments will be removed. Your transactions do not change.",
+    "changeConfirmTitle": "Change strategy?",
+    "changeConfirmMessage": "Your category assignments will be reset for the new strategy. Your transactions do not change.",
+    "ownerOnly": "Only the workspace owner can configure the strategy.",
+    "mappingsTitle": "Assign categories",
+    "mappingsHint": "Choose where each expense category counts. Savings are calculated for you: income minus expenses.",
+    "defaultBucketInfo": "In this strategy all your expenses count as {{bucket}}. No assignment needed.",
+    "unassignedOption": "Unassigned",
+    "saveMappings": "Save",
+    "errors": {
+      "load": "We couldn't load the strategy.",
+      "save": "We couldn't save the strategy."
+    },
+    "items": {
+      "50_30_20": {
+        "name": "50/30/20",
+        "description": "50% needs, 30% wants and 20% savings."
+      },
+      "70_20_10": {
+        "name": "70/20/10",
+        "description": "70% living expenses, 20% savings and 10% debt or giving."
+      },
+      "80_20": {
+        "name": "80/20",
+        "description": "80% spending and 20% savings. The simplest one."
+      }
+    },
+    "buckets": {
+      "needs": {
+        "name": "Needs",
+        "hint": "Housing, utilities, groceries, transport, health."
+      },
+      "wants": {
+        "name": "Wants",
+        "hint": "Eating out, entertainment, shopping, subscriptions."
+      },
+      "savings": {
+        "name": "Savings",
+        "hint": "Income minus expenses."
+      },
+      "living_expenses": {
+        "name": "Living expenses",
+        "hint": "Everything you spend to live day to day."
+      },
+      "debt_or_giving": {
+        "name": "Debt or giving",
+        "hint": "Debt payments, donations or helping others."
+      },
+      "spending": {
+        "name": "Spending",
+        "hint": "All your expenses."
+      }
+    }
   }
 }

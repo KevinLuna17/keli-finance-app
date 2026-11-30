@@ -85,6 +85,10 @@ function RootLayoutNav() {
             name="paywall"
             options={{ headerShown: false, presentation: "modal" }}
           />
+          <Stack.Screen
+            name="strategy"
+            options={{ headerShown: false, presentation: "modal" }}
+          />
         </Stack.Protected>
       </Stack>
       <StatusBar style="auto" />

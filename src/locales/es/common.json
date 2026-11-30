@@ -371,5 +371,87 @@
     "errors": {
       "required": "Esta función requiere Keli Plus."
     }
+  },
+  "strategies": {
+    "title": "Estrategia financiera",
+    "cardTitle": "Tu estrategia",
+    "emptyTitle": "Organiza tu dinero con una regla simple",
+    "emptyBody": "Compara tus gastos reales con reglas como 50/30/20.",
+    "choose": "Elegir estrategia",
+    "configure": "Configurar",
+    "assign": "Asignar categorías",
+    "pausedTitle": "Estrategia en pausa",
+    "pausedBody": "Tu estrategia {{name}} volverá cuando Keli Plus esté activo. No se perdió nada.",
+    "pausedMemberBody": "La estrategia {{name}} volverá cuando el plan Keli Plus del dueño esté activo.",
+    "disclaimer": "Las estrategias son reglas educativas generales, no asesoría financiera personalizada.",
+    "progressOf": "{{actual}} de {{target}}",
+    "targetOnly": "Meta {{target}}",
+    "noIncome": "Registra los ingresos de este mes para ver tu progreso.",
+    "unassigned_one": "{{count}} categoría sin asignar",
+    "unassigned_other": "{{count}} categorías sin asignar",
+    "unassignedAmount": "{{amount}} sin asignar",
+    "status": {
+      "on_track": "En meta",
+      "over": "Por encima",
+      "under": "Por debajo"
+    },
+    "apply": "Aplicar estrategia",
+    "change": "Cambiar a esta estrategia",
+    "current": "Actual",
+    "remove": "Quitar estrategia",
+    "removeConfirmTitle": "¿Quitar la estrategia?",
+    "removeConfirmMessage": "Se quitarán la estrategia y sus asignaciones de categorías. Tus transacciones no cambian.",
+    "changeConfirmTitle": "¿Cambiar de estrategia?",
+    "changeConfirmMessage": "Tus asignaciones de categorías se reiniciarán para la nueva estrategia. Tus transacciones no cambian.",
+    "ownerOnly": "Solo el dueño del espacio puede configurar la estrategia.",
+    "mappingsTitle": "Asignar categorías",
+    "mappingsHint": "Elige dónde cuenta cada categoría de gasto. El ahorro se calcula solo: ingresos menos gastos.",
+    "defaultBucketInfo": "En esta estrategia todos tus gastos cuentan como {{bucket}}. No necesitas asignar nada.",
+    "unassignedOption": "Sin asignar",
+    "saveMappings": "Guardar",
+    "errors": {
+      "load": "No pudimos cargar la estrategia.",
+      "save": "No pudimos guardar la estrategia."
+    },
+    "items": {
+      "50_30_20": {
+        "name": "50/30/20",
+        "description": "50 % necesidades, 30 % gustos y 20 % ahorro."
+      },
+      "70_20_10": {
+        "name": "70/20/10",
+        "description": "70 % gastos de vida, 20 % ahorro y 10 % deudas o donaciones."
+      },
+      "80_20": {
+        "name": "80/20",
+        "description": "80 % gastos y 20 % ahorro. La más simple."
+      }
+    },
+    "buckets": {
+      "needs": {
+        "name": "Necesidades",
+        "hint": "Vivienda, servicios, mercado, transporte, salud."
+      },
+      "wants": {
+        "name": "Gustos",
+        "hint": "Comer fuera, ocio, compras, suscripciones."
+      },
+      "savings": {
+        "name": "Ahorro",
+        "hint": "Ingresos menos gastos."
+      },
+      "living_expenses": {
+        "name": "Gastos de vida",
+        "hint": "Todo lo que gastas para vivir el día a día."
+      },
+      "debt_or_giving": {
+        "name": "Deudas o donaciones",
+        "hint": "Pagos de deudas, donaciones o ayudar a otros."
+      },
+      "spending": {
+        "name": "Gastos",
+        "hint": "Todos tus gastos."
+      }
+    }
   }
 }
