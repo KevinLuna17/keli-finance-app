@@ -9,6 +9,7 @@ export type SubscriptionStatus = {
 
 export const SUBSCRIPTION_ENDPOINTS = {
   me: "/subscriptions/me",
+  sync: "/subscriptions/sync",
 } as const;
 
 export const FREE_SUBSCRIPTION_STATUS: SubscriptionStatus = {

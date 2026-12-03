@@ -11,3 +11,11 @@ export function getMySubscription(getToken: GetToken): Promise<SubscriptionStatu
     getToken,
   });
 }
+
+/** Asks the backend to re-read the user's state from RevenueCat (after a purchase or restore). */
+export function syncMySubscription(getToken: GetToken): Promise<SubscriptionStatus> {
+  return apiRequest<SubscriptionStatus>(SUBSCRIPTION_ENDPOINTS.sync, {
+    method: "POST",
+    getToken,
+  });
+}

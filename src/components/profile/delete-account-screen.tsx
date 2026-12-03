@@ -87,6 +87,16 @@ export function DeleteAccountScreen() {
           <Text className="mt-6 text-sm leading-5 text-muted-foreground">
             {t("deleteAccount.irreversible")}
           </Text>
+
+          {/* Required: deleting the account does not cancel a store subscription. */}
+          <View className="mt-4 rounded-2xl border border-accent/40 bg-accent/10 p-4">
+            <Text className="text-sm font-semibold text-card-foreground">
+              {t("deleteAccount.subscriptionTitle")}
+            </Text>
+            <Text className="mt-1 text-sm leading-5 text-muted-foreground">
+              {t("deleteAccount.subscriptionBody")}
+            </Text>
+          </View>
         </ScrollView>
 
         <View className="bg-card px-6 pb-6 pt-4">

@@ -295,7 +295,9 @@
     "confirmAction": "Delete my account",
     "error": "Could not delete your account. Please try again.",
     "sectionTitle": "Account",
-    "sectionSubtitle": "Permanently delete your account and all of its data."
+    "sectionSubtitle": "Permanently delete your account and all of its data.",
+    "subscriptionTitle": "Do you have Keli Plus?",
+    "subscriptionBody": "Deleting your account does not cancel your subscription. Cancel it in your App Store or Google Play account settings to stop being charged."
   },
   "onboarding": {
     "skip": "Skip",
@@ -365,11 +367,55 @@
     },
     "alwaysFree": "Your personal workspace, unlimited transactions, categories and statistics are always free.",
     "active": "Keli Plus is active",
-    "comingSoon": "Coming soon",
-    "comingSoonHint": "Subscriptions will be available very soon.",
     "legal": "See our <terms>Terms</terms> and <privacy>Privacy Policy</privacy>.",
     "errors": {
-      "required": "This feature requires Keli Plus."
+      "required": "This feature requires Keli Plus.",
+      "purchase": "We couldn't complete the purchase. You were not charged.",
+      "restore": "We couldn't restore your purchases. Please try again.",
+      "loadPlans": "We couldn't load the plans. Check your connection."
+    },
+    "subscribe": "Subscribe",
+    "startTrial": "Start free trial",
+    "restore": "Restore purchases",
+    "manage": "Manage subscription",
+    "unavailable": "Subscriptions are not available in this version of the app.",
+    "restoreNothing": "We found no Keli Plus purchases to restore for this store account.",
+    "renewsOn": "Renews on {{date}}",
+    "activeUntil": "Active until {{date}}",
+    "autoRenewMonthly": "Renews automatically every month until you cancel. Cancel anytime in your App Store or Google Play account settings.",
+    "autoRenewYearly": "Renews automatically every year until you cancel. Cancel anytime in your App Store or Google Play account settings.",
+    "plans": {
+      "annual": "Yearly",
+      "monthly": "Monthly",
+      "perYear": "/year",
+      "perMonth": "/month",
+      "annualPerMonth": "{{price}}/month",
+      "save": "Save {{percent}}%",
+      "bestValue": "Best value",
+      "freeTrial": "{{count}} {{unit}} free"
+    },
+    "periodUnits": {
+      "DAY_one": "day",
+      "DAY_other": "days",
+      "WEEK_one": "week",
+      "WEEK_other": "weeks",
+      "MONTH_one": "month",
+      "MONTH_other": "months",
+      "YEAR_one": "year",
+      "YEAR_other": "years"
+    },
+    "success": {
+      "title": "Welcome to Keli Plus!",
+      "body": "Shared workspaces and financial strategies are now unlocked.",
+      "action": "Continue"
+    },
+    "pending": {
+      "title": "Purchase received",
+      "body": "Your Keli Plus will be activated in a few moments."
+    },
+    "restored": {
+      "title": "Purchases restored",
+      "body": "Keli Plus is active again on this account."
     }
   },
   "strategies": {

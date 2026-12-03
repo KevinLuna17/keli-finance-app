@@ -295,7 +295,9 @@
     "confirmAction": "Eliminar mi cuenta",
     "error": "No se pudo eliminar tu cuenta. Inténtalo de nuevo.",
     "sectionTitle": "Cuenta",
-    "sectionSubtitle": "Elimina de forma permanente tu cuenta y todos sus datos."
+    "sectionSubtitle": "Elimina de forma permanente tu cuenta y todos sus datos.",
+    "subscriptionTitle": "¿Tienes Keli Plus?",
+    "subscriptionBody": "Eliminar tu cuenta no cancela tu suscripción. Cancélala desde la configuración de tu cuenta de App Store o Google Play para que no se te siga cobrando."
   },
   "onboarding": {
     "skip": "Omitir",
@@ -365,11 +367,55 @@
     },
     "alwaysFree": "Tu espacio personal, transacciones ilimitadas, categorías y estadísticas siempre son gratis.",
     "active": "Keli Plus está activo",
-    "comingSoon": "Próximamente",
-    "comingSoonHint": "Las suscripciones estarán disponibles muy pronto.",
     "legal": "Consulta nuestros <terms>Términos</terms> y la <privacy>Política de privacidad</privacy>.",
     "errors": {
-      "required": "Esta función requiere Keli Plus."
+      "required": "Esta función requiere Keli Plus.",
+      "purchase": "No pudimos completar la compra. No se te hizo ningún cobro.",
+      "restore": "No pudimos restaurar tus compras. Inténtalo de nuevo.",
+      "loadPlans": "No pudimos cargar los planes. Revisa tu conexión."
+    },
+    "subscribe": "Suscribirme",
+    "startTrial": "Empezar prueba gratis",
+    "restore": "Restaurar compras",
+    "manage": "Administrar suscripción",
+    "unavailable": "Las suscripciones no están disponibles en esta versión de la app.",
+    "restoreNothing": "No encontramos compras de Keli Plus para restaurar en esta cuenta de la tienda.",
+    "renewsOn": "Se renueva el {{date}}",
+    "activeUntil": "Activo hasta el {{date}}",
+    "autoRenewMonthly": "Se renueva automáticamente cada mes hasta que lo canceles. Cancela cuando quieras desde la configuración de tu cuenta de App Store o Google Play.",
+    "autoRenewYearly": "Se renueva automáticamente cada año hasta que lo canceles. Cancela cuando quieras desde la configuración de tu cuenta de App Store o Google Play.",
+    "plans": {
+      "annual": "Anual",
+      "monthly": "Mensual",
+      "perYear": "/año",
+      "perMonth": "/mes",
+      "annualPerMonth": "{{price}}/mes",
+      "save": "Ahorra {{percent}} %",
+      "bestValue": "Mejor valor",
+      "freeTrial": "{{count}} {{unit}} gratis"
+    },
+    "periodUnits": {
+      "DAY_one": "día",
+      "DAY_other": "días",
+      "WEEK_one": "semana",
+      "WEEK_other": "semanas",
+      "MONTH_one": "mes",
+      "MONTH_other": "meses",
+      "YEAR_one": "año",
+      "YEAR_other": "años"
+    },
+    "success": {
+      "title": "¡Bienvenido a Keli Plus!",
+      "body": "Ya tienes desbloqueados los espacios compartidos y las estrategias financieras.",
+      "action": "Continuar"
+    },
+    "pending": {
+      "title": "Compra recibida",
+      "body": "Tu Keli Plus se activará en unos instantes."
+    },
+    "restored": {
+      "title": "Compras restauradas",
+      "body": "Keli Plus está activo de nuevo en esta cuenta."
     }
   },
   "strategies": {
