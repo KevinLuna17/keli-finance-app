@@ -81,7 +81,7 @@ export function WorkspaceListItem({
             interactive
             contentClassName="size-11 items-center justify-center"
           >
-            <FontAwesome6 name="pen" size={14} color="#64748B" />
+            <FontAwesome6 name="users-gear" size={15} color="#64748B" />
           </ProfileGlassCard>
         </Pressable>
       ) : null}

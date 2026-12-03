@@ -11,7 +11,8 @@ import { useForm } from "react-hook-form";
 
 type UseInviteMemberFormOptions = {
   workspaceId: string;
-  onSuccess?: () => void | Promise<void>;
+  /** Receives the invited email. The form is cleared to invite someone else. */
+  onSuccess?: (invitedEmail: string) => void | Promise<void>;
 };
 
 export function useInviteMemberForm({
@@ -35,7 +36,8 @@ export function useInviteMemberForm({
         email: values.email,
       });
 
-      await onSuccess?.();
+      form.reset({ email: "" });
+      await onSuccess?.(values.email.trim());
     } catch (error) {
       setSubmitError(
         getApiErrorMessage(error, "errors.sendInvitation"),

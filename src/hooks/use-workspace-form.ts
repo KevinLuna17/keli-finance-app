@@ -25,7 +25,8 @@ type WorkspaceFormTarget = Pick<Workspace, "id" | "name">;
 type UseWorkspaceFormOptions = {
   mode: UseWorkspaceFormMode;
   workspace?: WorkspaceFormTarget | CurrentWorkspace | null;
-  onSuccess?: () => void | Promise<void>;
+  /** In create mode it receives the new workspace. */
+  onSuccess?: (createdWorkspace?: Workspace) => void | Promise<void>;
   onDeleted?: () => void | Promise<void>;
 };
 
@@ -61,11 +62,15 @@ export function useWorkspaceForm({
 
     try {
       if (mode === "create") {
-        await createWorkspace(() => getToken(), {
+        const createdWorkspace = await createWorkspace(() => getToken(), {
           name: values.name,
           currency: values.currency,
         });
-      } else if (workspace) {
+        await onSuccess?.(createdWorkspace);
+        return;
+      }
+
+      if (workspace) {
         await updateWorkspace(() => getToken(), workspace.id, {
           name: values.name,
         });

@@ -233,7 +233,14 @@
     "emailLabel": "Email address",
     "emailPlaceholder": "name@example.com",
     "emailHint": "No email will be sent. The invitation appears in their Profile when they sign in with this address.",
-    "sendInvitation": "Send Invitation"
+    "sendInvitation": "Send Invitation",
+    "onlyOwners": "Only shared workspace owners can invite members.",
+    "afterCreateTitle": "{{name}} is ready!",
+    "afterCreateBody": "Invite the people you share these expenses with. It is optional: you can also do it later from Manage.",
+    "sentTo": "Invitation sent to {{email}}",
+    "inviteAnother": "Invite someone else",
+    "notNow": "Not now",
+    "done": "Done"
   },
   "sync": {
     "errorTitle": "Could not sync your account",

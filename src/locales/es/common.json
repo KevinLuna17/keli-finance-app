@@ -233,7 +233,14 @@
     "emailLabel": "Correo electrónico",
     "emailPlaceholder": "nombre@ejemplo.com",
     "emailHint": "No se enviará ningún correo. La invitación aparece en su Perfil cuando inicien sesión con esta dirección.",
-    "sendInvitation": "Enviar invitación"
+    "sendInvitation": "Enviar invitación",
+    "onlyOwners": "Solo los dueños de un espacio compartido pueden invitar miembros.",
+    "afterCreateTitle": "¡{{name}} está listo!",
+    "afterCreateBody": "Invita a quienes comparten estos gastos contigo. Es opcional: también puedes hacerlo después desde Administrar.",
+    "sentTo": "Invitación enviada a {{email}}",
+    "inviteAnother": "Invitar a otra persona",
+    "notNow": "Ahora no",
+    "done": "Listo"
   },
   "sync": {
     "errorTitle": "No se pudo sincronizar tu cuenta",

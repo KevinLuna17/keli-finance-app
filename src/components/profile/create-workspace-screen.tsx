@@ -2,8 +2,9 @@ import { AuthFieldError } from "@/components/auth/AuthFieldError";
 import { WorkspaceFormFields } from "@/components/profile/workspace-form-fields";
 import ScreenLayout from "@/components/ui/ScreenLayout";
 import { useWorkspaceForm } from "@/hooks/use-workspace-form";
+import { useSetCurrentWorkspaceId } from "@/hooks/use-current-workspace";
 import { useBackendSync } from "@/hooks/useBackendSync";
-import { useRouter } from "expo-router";
+import { Href, useRouter } from "expo-router";
 import React from "react";
 import {
   ActivityIndicator,
@@ -18,13 +19,25 @@ export function CreateWorkspaceScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const { refreshWorkspaces } = useBackendSync();
+  const setCurrentWorkspaceId = useSetCurrentWorkspaceId();
 
   const { form, onSubmit, submitError, isSubmitting, isSubmitDisabled } =
     useWorkspaceForm({
       mode: "create",
-      onSuccess: async () => {
+      onSuccess: async (createdWorkspace) => {
         await refreshWorkspaces();
-        router.back();
+
+        if (!createdWorkspace) {
+          router.back();
+          return;
+        }
+
+        // The user created it to use it: make it current, then offer the
+        // optional invite step (skippable with "Not now").
+        setCurrentWorkspaceId(createdWorkspace.id);
+        router.replace(
+          `/profile/workspaces/${createdWorkspace.id}/invite?afterCreate=1` as Href,
+        );
       },
     });
 
