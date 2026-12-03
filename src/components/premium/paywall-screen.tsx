@@ -146,7 +146,7 @@ export function PaywallScreen() {
 
     if (loadState === "loading") {
       return (
-        <View className="mt-8 items-center py-6">
+        <View className="mb-4 items-center py-4">
           <ActivityIndicator color="hsl(144, 16%, 37%)" />
         </View>
       );
@@ -154,7 +154,7 @@ export function PaywallScreen() {
 
     if (loadState !== "ready") {
       return (
-        <View className="mt-8 rounded-2xl bg-muted px-4 py-4">
+        <View className="mb-4 rounded-2xl bg-muted px-4 py-4">
           <Text className="text-sm text-muted-foreground">
             {loadState === "error" ? t("premium.errors.loadPlans") : t("premium.unavailable")}
           </Text>
@@ -175,7 +175,7 @@ export function PaywallScreen() {
     }
 
     return (
-      <View className="mt-8 gap-3">
+      <View className="mb-4 gap-3">
         {annual ? (
           <PlanOption
             title={t("premium.plans.annual")}
@@ -350,14 +350,14 @@ export function PaywallScreen() {
           ))}
         </View>
 
-        {renderPlans()}
-
-        <View className="mt-6 rounded-2xl bg-muted px-4 py-4">
+        <View className="mt-8 rounded-2xl bg-muted px-4 py-4">
           <Text className="text-sm text-muted-foreground">{t("premium.alwaysFree")}</Text>
         </View>
       </ScrollView>
 
+      {/* Plans sit next to the purchase button so both options are always visible. */}
       <View className="bg-card px-6 pb-6 pt-4">
+        {renderPlans()}
         {renderFooter()}
         <LegalLinksText
           i18nKey="premium.legal"
